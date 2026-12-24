@@ -41,6 +41,9 @@ python colour_eye.py
 
 ## 🎮 Controls
 - Press `ESC` to exit the animation.
+- ## 📸 Project Preview
+
+![Eye-in-ASCII](preview.png)
 
 ## 👨‍💻 Author
 **Adithya R K**
