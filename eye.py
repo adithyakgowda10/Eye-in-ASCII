@@ -8,7 +8,7 @@ import sys
 VIDEO_PATH = "eye.mp4"
 MUSIC_PATH = "background.mp3"
 
-COLS = 140
+COLS = 155
 ASCII_CHARS = " .:-=+*#%@"
 
 # Initialize pygame
