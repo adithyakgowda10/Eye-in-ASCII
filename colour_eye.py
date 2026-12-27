@@ -6,7 +6,7 @@ import sys
 VIDEO_PATH = "eye.mp4"
 MUSIC_PATH = "background.mp3"
 
-COLS = 110
+COLS = 160
 ASCII_CHARS = " .:-=+*#%@"
 
 # Initialize pygame
@@ -18,7 +18,7 @@ pygame.mixer.music.load(MUSIC_PATH)
 pygame.mixer.music.set_volume(0.5)
 pygame.mixer.music.play(-1)
 
-font = pygame.font.SysFont("Courier New", 9, bold=True)
+font = pygame.font.SysFont("Courier New", 10, bold=True)
 
 CELL_W = font.size("A")[0]
 CELL_H = font.get_linesize()
