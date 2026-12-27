@@ -46,6 +46,6 @@ python colour_eye.py
 ![Eye-in-ASCII](preview.png)
 
 ## 👨‍💻 Author
-**Adithya R K**
+****Adithya R K****
 
 GitHub: https://github.com/adithyakgowda10
