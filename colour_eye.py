@@ -4,11 +4,19 @@ import pygame
 import sys
 
 VIDEO_PATH = "eye.mp4"
+MUSIC_PATH = "background.mp3"
 
 COLS = 110
 ASCII_CHARS = " .:-=+*#%@"
 
+# Initialize pygame
 pygame.init()
+pygame.mixer.init()
+
+# Background music
+pygame.mixer.music.load(MUSIC_PATH)
+pygame.mixer.music.set_volume(0.5)
+pygame.mixer.music.play(-1)
 
 font = pygame.font.SysFont("Courier New", 9, bold=True)
 
@@ -19,6 +27,7 @@ cap = cv2.VideoCapture(VIDEO_PATH)
 
 if not cap.isOpened():
     print("Cannot open video!")
+    pygame.quit()
     sys.exit()
 
 fps = cap.get(cv2.CAP_PROP_FPS)
@@ -29,6 +38,8 @@ ret, frame = cap.read()
 
 if not ret:
     print("No video frames!")
+    cap.release()
+    pygame.quit()
     sys.exit()
 
 h, w = frame.shape[:2]
@@ -46,30 +57,39 @@ clock = pygame.time.Clock()
 max_index = len(ASCII_CHARS) - 1
 
 running = True
+muted = False
 
 while running:
 
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             running = False
 
         if event.type == pygame.KEYDOWN:
+
             if event.key == pygame.K_ESCAPE:
                 running = False
+
+            # M = Mute / Unmute
+            if event.key == pygame.K_m:
+                muted = not muted
+
+                if muted:
+                    pygame.mixer.music.set_volume(0)
+                else:
+                    pygame.mixer.music.set_volume(0.5)
 
     if not ret:
         break
 
-    # Resize frame
     small = cv2.resize(
-        frame, (COLS, ROWS),
+        frame,
+        (COLS, ROWS),
         interpolation=cv2.INTER_AREA
     )
 
-    # Convert to RGB
     rgb = cv2.cvtColor(small, cv2.COLOR_BGR2RGB)
-
-    # Grayscale for character selection
     gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
 
     screen.fill((0, 0, 0))
@@ -85,11 +105,12 @@ while running:
 
             if char != " ":
 
-                # Original pixel colour
                 r, g, b = rgb[y, x]
 
                 text = font.render(
-                    char, True, (int(r), int(g), int(b))
+                    char,
+                    True,
+                    (int(r), int(g), int(b))
                 )
 
                 screen.blit(
@@ -103,5 +124,7 @@ while running:
 
     ret, frame = cap.read()
 
+# Cleanup
 cap.release()
+pygame.mixer.music.stop()
 pygame.quit()
